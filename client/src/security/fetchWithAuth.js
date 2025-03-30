@@ -30,3 +30,13 @@ export async function fetchGetWithAuth(url) {
     throw error;
   }
 }
+
+export async function fetchPostWithAuth(url, data) {
+  return fetchWithAuth(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+}

@@ -9,7 +9,22 @@ export default function Reviews() {
         {reviewsItems.map((item) => {
           return (
             <li key={item.id} className="review-item">
-              <span className="itemRating">{item.rating}</span>
+              <h3>
+                {item.album.title} - {item.album.artist}
+              </h3>
+              <div className="review-details">
+                <p>
+                  <strong>Release Year:</strong>{" "}
+                  {new Date(item.album.releaseDate).getFullYear()}
+                </p>
+                <p>
+                  <strong>Rating:</strong> {item.rating}
+                </p>
+                <p>
+                  <strong>Reviewed on:</strong>{" "}
+                  {new Date(item.createdAt).toLocaleDateString()}
+                </p>
+              </div>
             </li>
           );
         })}

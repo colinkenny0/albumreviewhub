@@ -8,6 +8,8 @@ import Register from "./components/Register";
 import RequireAuth from "./security/RequireAuth";
 import AppLayout from "./components/AppLayout";
 import Reviews from "./components/Reviews";
+import CreateReview from "./components/CreateReview";
+import Profile from "./components/Profile";
 
 const container = document.getElementById("root");
 
@@ -29,6 +31,8 @@ root.render(
           }
         >
           <Route index element={<Reviews />} />
+          <Route path="review/new" element={<CreateReview />} />
+          <Route path="profile" element={<Profile />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -116,6 +116,66 @@ app.get("/reviews", requireAuth, async (req, res) => {
   res.json(reviews);
 });
 
+app.post("/reviews", requireAuth, async (req, res) => {
+  const userId = req.userId;
+  const { title, artist, genre, releaseDate, rating, review, favoriteSong } =
+    req.body;
+
+  if (
+    !title ||
+    !artist ||
+    !genre ||
+    !releaseDate ||
+    !rating ||
+    !review ||
+    !favoriteSong
+  ) {
+    return res.status(400).json({ error: "All fields are required" });
+  }
+
+  try {
+    // Normalize releaseDate to avoid format mismatches
+    const normalizedReleaseDate = new Date(releaseDate)
+      .toISOString()
+      .split("T")[0];
+
+    let album = await prisma.album.findFirst({
+      where: {
+        title,
+        artist,
+        genre,
+        releaseDate: new Date(normalizedReleaseDate),
+      },
+    });
+
+    if (!album) {
+      album = await prisma.album.create({
+        data: {
+          title,
+          artist,
+          genre,
+          releaseDate: new Date(normalizedReleaseDate),
+        },
+      });
+    }
+
+    const newReview = await prisma.review.create({
+      data: {
+        userId,
+        albumId: album.id,
+        rating,
+        review,
+        favoriteSong,
+      },
+    });
+
+    res.status(201).json(newReview);
+  } catch (error) {
+    console.error("Error creating review:", error);
+    res.status(500).json({ error: "Failed to create review" });
+  }
+});
+
 app.listen(8000, () => {
   console.log("Server running on http://localhost:8000 🎉 🚀");
 });

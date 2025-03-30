@@ -17,6 +17,9 @@ export default function AppLayout() {
               <Link to="/app">Reviews</Link>
             </li>
             <li>
+              <Link to="/app/review/new">Create Review</Link>
+            </li>
+            <li>
               <Link to="/app/profile">Profile</Link>
             </li>
             <li>
