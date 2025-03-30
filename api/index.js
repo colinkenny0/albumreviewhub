@@ -50,7 +50,7 @@ app.post("/register", async (req, res) => {
   const hashedPassword = await bcrypt.hash(password, 10);
   const newUser = await prisma.user.create({
     data: { email, password: hashedPassword, name },
-    select: { id: true, email: true, name: true },
+    select: { id: true, email: true, name: true, createdAt: true },
   });
 
   const payload = { userId: newUser.id };
@@ -80,6 +80,7 @@ app.post("/login", async (req, res) => {
     id: user.id,
     email: user.email,
     name: user.name,
+    createdAt: user.createdAt,
   };
 
   res.json(userData);
@@ -94,7 +95,7 @@ app.post("/logout", async (req, res) => {
 app.get("/me", requireAuth, async (req, res) => {
   const user = await prisma.user.findUnique({
     where: { id: req.userId },
-    select: { id: true, email: true, name: true },
+    select: { id: true, email: true, name: true, createdAt: true },
   });
   res.json(user);
 });
@@ -174,6 +175,25 @@ app.post("/reviews", requireAuth, async (req, res) => {
     console.error("Error creating review:", error);
     res.status(500).json({ error: "Failed to create review" });
   }
+});
+
+app.get("/reviews/first", requireAuth, async (req, res) => {
+  const userId = req.userId;
+
+  const firstReview = await prisma.review.findFirst({
+    where: { userId },
+    orderBy: { createdAt: "asc" },
+    select: { createdAt: true },
+  });
+
+  res.json({ firstReviewDate: firstReview?.createdAt || null });
+});
+
+app.get("/reviews/count", requireAuth, async (req, res) => {
+  const count = await prisma.review.count({
+    where: { userId: req.userId },
+  });
+  res.json({ reviewCount: count });
 });
 
 app.listen(8000, () => {
