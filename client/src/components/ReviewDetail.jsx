@@ -1,9 +1,10 @@
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { fetchGetWithAuth } from "../security/fetchWithAuth";
+import { fetchGetWithAuth, fetchWithAuth } from "../security/fetchWithAuth";
 
 export default function ReviewDetail() {
   const { reviewId } = useParams();
+  const navigate = useNavigate();
   const [review, setReview] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -23,6 +24,25 @@ export default function ReviewDetail() {
 
     fetchReviewDetail();
   }, [reviewId]);
+
+  async function handleDelete() {
+    if (!window.confirm("Are you sure you want to delete this review?")) return;
+
+    try {
+      await fetchWithAuth(
+        `${process.env.REACT_APP_API_URL}/reviews/${reviewId}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      alert("Review deleted successfully.");
+      navigate("/app");
+    } catch (error) {
+      console.error("Error deleting review:", error);
+      alert("Failed to delete review.");
+    }
+  }
 
   if (loading) return <p>Loading review details...</p>;
   if (!review) return <p>Review not found.</p>;
@@ -52,6 +72,12 @@ export default function ReviewDetail() {
         <strong>Review Date:</strong>{" "}
         {new Date(review.createdAt).toLocaleDateString()}
       </p>
+      <button
+        onClick={handleDelete}
+        style={{ backgroundColor: "red", color: "white" }}
+      >
+        Delete Review
+      </button>
     </div>
   );
 }
