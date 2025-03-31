@@ -196,6 +196,56 @@ app.get("/reviews/count", requireAuth, async (req, res) => {
   res.json({ reviewCount: count });
 });
 
+app.get("/reviews/:reviewId", requireAuth, async (req, res) => {
+  const { reviewId } = req.params;
+
+  const review = await prisma.review.findUnique({
+    where: { id: parseInt(reviewId), userId: req.userId },
+    include: {
+      album: true,
+    },
+  });
+
+  if (!review) {
+    return res.status(404).json({ error: "Review not found or unauthorized." });
+  }
+
+  res.json({
+    id: review.id,
+    albumTitle: review.album.title,
+    artistName: review.album.artist,
+    rating: review.rating,
+    review: review.review,
+    favoriteSong: review.favoriteSong,
+    genre: review.album.genre,
+    releaseDate: review.album.releaseDate,
+    createdAt: review.createdAt,
+  });
+});
+
+app.delete("/reviews/:reviewId", requireAuth, async (req, res) => {
+  const { reviewId } = req.params;
+
+  try {
+    const review = await prisma.review.findUnique({
+      where: { id: parseInt(reviewId), userId: req.userId },
+    });
+
+    if (!review) {
+      return res
+        .status(404)
+        .json({ error: "Review not found or unauthorized" });
+    }
+
+    await prisma.review.delete({ where: { id: review.id } });
+
+    res.json({ message: "Review deleted successfully" });
+  } catch (error) {
+    console.error("Error deleting review:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 app.listen(8000, () => {
   console.log("Server running on http://localhost:8000 🎉 🚀");
 });
