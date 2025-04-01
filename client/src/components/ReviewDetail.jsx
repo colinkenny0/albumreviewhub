@@ -81,7 +81,11 @@ export default function ReviewDetail() {
   }
 
   function handleChange(e) {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { id, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [id]: value,
+    }));
   }
 
   if (loading) return <p>Loading review details...</p>;

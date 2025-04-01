@@ -1,13 +1,37 @@
-import useReviews from "../hooks/useReviews";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import useReviews from "../hooks/useReviews";
+import { fetchGetWithAuth } from "../security/fetchWithAuth";
 
 export default function Reviews() {
   const [reviewsItems] = useReviews();
+  const [reviewCount, setReviewCount] = useState(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    async function fetchReviewCount() {
+      try {
+        const data = await fetchGetWithAuth(
+          `${process.env.REACT_APP_API_URL}/reviews/count`
+        );
+        setReviewCount(data.reviewCount);
+      } catch (error) {
+        console.error("Error fetching review count:", error);
+      }
+    }
+
+    fetchReviewCount();
+  }, []);
 
   return (
     <div>
-      <h2>Your Reviews:</h2>
+      <h2>
+        {reviewCount === null
+          ? "Loading..."
+          : reviewCount === 0
+          ? "No Reviews Yet"
+          : "Your Reviews:"}
+      </h2>
       <div className="review-list">
         <ul className="list">
           {reviewsItems.map((item) => {
