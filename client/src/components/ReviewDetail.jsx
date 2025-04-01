@@ -7,6 +7,12 @@ export default function ReviewDetail() {
   const navigate = useNavigate();
   const [review, setReview] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [editMode, setEditMode] = useState(false);
+  const [formData, setFormData] = useState({
+    rating: "",
+    review: "",
+    favoriteSong: "",
+  });
 
   useEffect(() => {
     async function fetchReviewDetail() {
@@ -15,6 +21,11 @@ export default function ReviewDetail() {
           `${process.env.REACT_APP_API_URL}/reviews/${reviewId}`
         );
         setReview(data);
+        setFormData({
+          rating: data.rating,
+          review: data.review,
+          favoriteSong: data.favoriteSong,
+        });
       } catch (error) {
         console.error("Error fetching review details:", error);
       } finally {
@@ -44,6 +55,35 @@ export default function ReviewDetail() {
     }
   }
 
+  async function handleUpdate(e) {
+    e.preventDefault();
+    try {
+      const response = await fetchWithAuth(
+        `${process.env.REACT_APP_API_URL}/reviews/${reviewId}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        }
+      );
+      if (!response.ok) {
+        throw new Error("Failed to update review");
+      }
+      const updatedData = await response.json(); // Parse the JSON response
+      console.log("Updated Review Data:", updatedData);
+      setReview(updatedData);
+      setEditMode(false);
+      alert("Review updated successfully!");
+    } catch (error) {
+      console.error("Error updating review:", error);
+      alert("Failed to update review.");
+    }
+  }
+
+  function handleChange(e) {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  }
+
   if (loading) return <p>Loading review details...</p>;
   if (!review) return <p>Review not found.</p>;
 
@@ -52,32 +92,84 @@ export default function ReviewDetail() {
       <h2>
         Your Review of "{review.albumTitle}" by {review.artistName}
       </h2>
-      <p>
-        <strong>Rating:</strong> {review.rating}
-      </p>
-      <p>
-        <strong>Review:</strong> {review.review}
-      </p>
-      <p>
-        <strong>Favorite Song:</strong> {review.favoriteSong}
-      </p>
-      <p>
-        <strong>Album Genre:</strong> {review.genre}
-      </p>
-      <p>
-        <strong>Release Date:</strong>{" "}
-        {new Date(review.releaseDate).toLocaleDateString()}
-      </p>
-      <p>
-        <strong>Review Date:</strong>{" "}
-        {new Date(review.createdAt).toLocaleDateString()}
-      </p>
-      <button
-        onClick={handleDelete}
-        style={{ backgroundColor: "red", color: "white" }}
-      >
-        Delete Review
-      </button>
+      {editMode ? (
+        <form onSubmit={handleUpdate}>
+          <div>
+            <label htmlFor="rating">Rating (0.0 - 10.0)</label>
+            <select
+              id="rating"
+              name="rating"
+              value={formData.rating}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Select Rating</option>
+              {[...Array(101)].map((_, i) => (
+                <option key={i} value={(i / 10).toFixed(1)}>
+                  {(i / 10).toFixed(1)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="review">Review</label>
+            <textarea
+              id="review"
+              value={formData.review}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div>
+            <label htmlFor="favoriteSong">Favorite Song</label>
+            <input
+              id="favoriteSong"
+              type="text"
+              value={formData.favoriteSong}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <button type="submit">Save Changes</button>
+          <button type="button" onClick={() => setEditMode(false)}>
+            Cancel
+          </button>
+        </form>
+      ) : (
+        <div>
+          <p>
+            <strong>Rating:</strong> {review.rating}
+          </p>
+          <p>
+            <strong>Review:</strong> {review.review}
+          </p>
+          <p>
+            <strong>Favorite Song:</strong> {review.favoriteSong}
+          </p>
+          <p>
+            <strong>Album Genre:</strong> {review.genre}
+          </p>
+          <p>
+            <strong>Release Date:</strong>{" "}
+            {new Date(review.releaseDate).toLocaleDateString()}
+          </p>
+          <p>
+            <strong>Review Date:</strong>{" "}
+            {new Date(review.createdAt).toLocaleDateString()}
+          </p>
+          <div>
+            <button onClick={() => setEditMode(true)}>Edit Review</button>
+          </div>
+          <div>
+            <button
+              onClick={handleDelete}
+              style={{ backgroundColor: "red", color: "white" }}
+            >
+              Delete Review
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

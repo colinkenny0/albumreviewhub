@@ -246,6 +246,56 @@ app.delete("/reviews/:reviewId", requireAuth, async (req, res) => {
   }
 });
 
+app.put("/reviews/:reviewId", requireAuth, async (req, res) => {
+  const { reviewId } = req.params;
+  const { rating, review, favoriteSong } = req.body;
+
+  if (
+    rating === undefined &&
+    review === undefined &&
+    favoriteSong === undefined
+  ) {
+    return res.status(400).json({ error: "No update fields provided" });
+  }
+
+  try {
+    const existingReview = await prisma.review.findUnique({
+      where: { id: parseInt(reviewId), userId: req.userId },
+    });
+
+    if (!existingReview) {
+      return res
+        .status(404)
+        .json({ error: "Review not found or unauthorized" });
+    }
+
+    const updatedReview = await prisma.review.update({
+      where: { id: existingReview.id },
+      data: {
+        ...(rating !== undefined && { rating }),
+        ...(review !== undefined && { review }),
+        ...(favoriteSong !== undefined && { favoriteSong }),
+      },
+      include: { album: true },
+    });
+
+    res.json({
+      id: updatedReview.id,
+      albumTitle: updatedReview.album.title,
+      artistName: updatedReview.album.artist,
+      rating: updatedReview.rating,
+      review: updatedReview.review,
+      favoriteSong: updatedReview.favoriteSong,
+      genre: updatedReview.album.genre,
+      releaseDate: updatedReview.album.releaseDate,
+      createdAt: updatedReview.createdAt,
+    });
+  } catch (error) {
+    console.error("Error updating review:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 app.listen(8000, () => {
   console.log("Server running on http://localhost:8000 🎉 🚀");
 });
