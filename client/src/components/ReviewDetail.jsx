@@ -69,7 +69,7 @@ export default function ReviewDetail() {
       if (!response.ok) {
         throw new Error("Failed to update review");
       }
-      const updatedData = await response.json(); // Parse the JSON response
+      const updatedData = await response.json();
       console.log("Updated Review Data:", updatedData);
       setReview(updatedData);
       setEditMode(false);
