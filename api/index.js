@@ -119,8 +119,18 @@ app.get("/reviews", requireAuth, async (req, res) => {
 
 app.post("/reviews", requireAuth, async (req, res) => {
   const userId = req.userId;
-  const { title, artist, genre, releaseDate, rating, review, favoriteSong } =
-    req.body;
+  const {
+    title,
+    artist,
+    genre,
+    releaseDate,
+    rating,
+    review,
+    favoriteSong,
+    smallImage,
+    medImage,
+    largeImage,
+  } = req.body;
 
   if (
     !title ||
@@ -156,6 +166,9 @@ app.post("/reviews", requireAuth, async (req, res) => {
           artist,
           genre,
           releaseDate: new Date(normalizedReleaseDate),
+          smallImage: smallImage || null,
+          medImage: medImage || null,
+          largeImage: largeImage || null,
         },
       });
     }

@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE `Album` ADD COLUMN `largeImage` VARCHAR(191) NULL,
+    ADD COLUMN `medImage` VARCHAR(191) NULL,
+    ADD COLUMN `smallImage` VARCHAR(191) NULL;

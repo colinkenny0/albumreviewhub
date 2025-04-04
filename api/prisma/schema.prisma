@@ -40,5 +40,8 @@ model Album {
   artist      String
   genre       String
   releaseDate DateTime
+  smallImage  String?  // 64px image URL
+  medImage    String?  // 300px image URL
+  largeImage  String?  // 640px image URL
   reviews     Review[]
 }

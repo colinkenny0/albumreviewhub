@@ -11,6 +11,7 @@ import Reviews from "./components/Reviews";
 import CreateReview from "./components/CreateReview";
 import Profile from "./components/Profile";
 import ReviewDetail from "./components/ReviewDetail";
+import NotFound from "./components/NotFound";
 
 const container = document.getElementById("root");
 
@@ -36,6 +37,7 @@ root.render(
           <Route path="profile" element={<Profile />} />
           <Route path="review/:reviewId" element={<ReviewDetail />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   </AuthProvider>
