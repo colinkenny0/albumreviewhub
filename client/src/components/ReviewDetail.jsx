@@ -141,6 +141,20 @@ export default function ReviewDetail() {
         </form>
       ) : (
         <div>
+          {review.largeImage && (
+            <div style={{ marginBottom: "16px" }}>
+              <img
+                src={review.largeImage}
+                alt={`${review.albumTitle} album cover`}
+                style={{
+                  maxWidth: "100%",
+                  height: "auto",
+                  borderRadius: "8px",
+                  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
+                }}
+              />
+            </div>
+          )}
           <p>
             <strong>Rating:</strong> {review.rating}
           </p>

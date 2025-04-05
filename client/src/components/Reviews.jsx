@@ -44,12 +44,28 @@ export default function Reviews() {
                   cursor: "pointer",
                   textDecoration: "underline",
                   color: "blue",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "16px",
+                  marginBottom: "16px",
                 }}
               >
-                <h3>
-                  {item.album.title} - {item.album.artist}
-                </h3>
+                {item.album.medImage && (
+                  <img
+                    src={item.album.medImage}
+                    alt={`${item.album.title} album cover`}
+                    style={{
+                      width: "100px",
+                      height: "100px",
+                      objectFit: "cover",
+                      borderRadius: "4px",
+                    }}
+                  />
+                )}
                 <div className="review-details">
+                  <h3 style={{ margin: 0 }}>
+                    {item.album.title} - {item.album.artist}
+                  </h3>
                   <p>
                     <strong>Release Year:</strong>{" "}
                     {new Date(item.album.releaseDate).getFullYear()}

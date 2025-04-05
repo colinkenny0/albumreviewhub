@@ -110,6 +110,7 @@ app.get("/reviews", requireAuth, async (req, res) => {
           title: true,
           artist: true,
           releaseDate: true,
+          medImage: true,
         },
       },
     },
@@ -233,6 +234,9 @@ app.get("/reviews/:reviewId", requireAuth, async (req, res) => {
     genre: review.album.genre,
     releaseDate: review.album.releaseDate,
     createdAt: review.createdAt,
+    smallImage: review.album.smallImage,
+    medImage: review.album.medImage,
+    largeImage: review.album.largeImage,
   });
 });
 
