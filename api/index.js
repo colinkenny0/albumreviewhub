@@ -306,6 +306,9 @@ app.put("/reviews/:reviewId", requireAuth, async (req, res) => {
       genre: updatedReview.album.genre,
       releaseDate: updatedReview.album.releaseDate,
       createdAt: updatedReview.createdAt,
+      smallImage: updatedReview.album.smallImage,
+      medImage: updatedReview.album.medImage,
+      largeImage: updatedReview.album.largeImage,
     });
   } catch (error) {
     console.error("Error updating review:", error);

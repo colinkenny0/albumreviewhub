@@ -1,0 +1,34 @@
+.reviewList {
+  padding: 1rem;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reviewItem {
+  cursor: pointer;
+  text-decoration: underline;
+  color: blue;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.albumCover {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.reviewDetails {
+  flex: 1;
+}
+
+.reviewTitle {
+  margin: 0;
+}

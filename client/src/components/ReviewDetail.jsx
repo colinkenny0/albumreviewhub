@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { fetchGetWithAuth, fetchWithAuth } from "../security/fetchWithAuth";
+import styles from "../style/reviewDetail.module.css";
 
 export default function ReviewDetail() {
   const { reviewId } = useParams();
@@ -92,13 +93,13 @@ export default function ReviewDetail() {
   if (!review) return <p>Review not found.</p>;
 
   return (
-    <div>
+    <div className={styles.reviewDetailPage}>
       <h2>
         Your Review of "{review.albumTitle}" by {review.artistName}
       </h2>
       {editMode ? (
-        <form onSubmit={handleUpdate}>
-          <div>
+        <form onSubmit={handleUpdate} className={styles.form}>
+          <div className={styles.reviewField}>
             <label htmlFor="rating">Rating (0.0 - 10.0)</label>
             <select
               id="rating"
@@ -106,6 +107,7 @@ export default function ReviewDetail() {
               value={formData.rating}
               onChange={handleChange}
               required
+              className={styles.inputField}
             >
               <option value="">Select Rating</option>
               {[...Array(101)].map((_, i) => (
@@ -115,16 +117,17 @@ export default function ReviewDetail() {
               ))}
             </select>
           </div>
-          <div>
+          <div className={styles.reviewField}>
             <label htmlFor="review">Review</label>
             <textarea
               id="review"
               value={formData.review}
               onChange={handleChange}
               required
+              className={styles.inputField}
             />
           </div>
-          <div>
+          <div className={styles.reviewField}>
             <label htmlFor="favoriteSong">Favorite Song</label>
             <input
               id="favoriteSong"
@@ -132,57 +135,65 @@ export default function ReviewDetail() {
               value={formData.favoriteSong}
               onChange={handleChange}
               required
+              className={styles.inputField}
             />
           </div>
-          <button type="submit">Save Changes</button>
-          <button type="button" onClick={() => setEditMode(false)}>
+          <button type="submit" className={styles.reviewButton}>
+            Save Changes
+          </button>
+          <button
+            type="button"
+            onClick={() => setEditMode(false)}
+            className={styles.reviewButton}
+          >
             Cancel
           </button>
         </form>
       ) : (
         <div>
           {review.largeImage && (
-            <div style={{ marginBottom: "16px" }}>
+            <div className={styles.reviewDetailContainer}>
               <img
                 src={review.largeImage}
                 alt={`${review.albumTitle} album cover`}
-                style={{
-                  maxWidth: "100%",
-                  height: "auto",
-                  borderRadius: "8px",
-                  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
-                }}
+                className={styles.albumCover}
               />
             </div>
           )}
-          <p>
-            <strong>Rating:</strong> {review.rating}
-          </p>
-          <p>
-            <strong>Review:</strong> {review.review}
-          </p>
-          <p>
-            <strong>Favorite Song:</strong> {review.favoriteSong}
-          </p>
-          <p>
-            <strong>Album Genre:</strong> {review.genre}
-          </p>
-          <p>
-            <strong>Release Date:</strong>{" "}
-            {new Date(review.releaseDate).toLocaleDateString()}
-          </p>
-          <p>
-            <strong>Review Date:</strong>{" "}
-            {new Date(review.createdAt).toLocaleDateString()}
-          </p>
-          <div>
-            <button onClick={() => setEditMode(true)}>Edit Review</button>
+          <div className={styles.reviewField}>
+            <label>Rating:</label>
+            <span>{review.rating}</span>
+          </div>
+          <div className={styles.reviewField}>
+            <label>Review:</label>
+            <span>{review.review}</span>
+          </div>
+          <div className={styles.reviewField}>
+            <label>Favorite Song:</label>
+            <span>{review.favoriteSong}</span>
+          </div>
+          <div className={styles.reviewField}>
+            <label>Album Genre:</label>
+            <span>{review.genre}</span>
+          </div>
+          <div className={styles.reviewField}>
+            <label>Release Date:</label>
+            <span>{new Date(review.releaseDate).toLocaleDateString()}</span>
+          </div>
+          <div className={styles.reviewField}>
+            <label>Review Date:</label>
+            <span>{new Date(review.createdAt).toLocaleDateString()}</span>
           </div>
           <div>
             <button
-              onClick={handleDelete}
-              style={{ backgroundColor: "red", color: "white" }}
+              onClick={() => setEditMode(true)}
+              className={styles.reviewButton}
             >
+              Edit Review
+            </button>
+          </div>
+          <div className={styles.deleteButtonContainer}>
+            <button onClick={handleDelete} className={styles.deleteButton}>
               Delete Review
             </button>
           </div>
