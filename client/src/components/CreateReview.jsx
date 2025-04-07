@@ -160,7 +160,7 @@ export default function CreateReview() {
           </div>
 
           <button type="button" onClick={searchSpotify} disabled={loading}>
-            {loading ? "Searching..." : "Search on Spotify"}
+            {loading ? "Searching..." : "Search"}
           </button>
 
           {searchResult && (

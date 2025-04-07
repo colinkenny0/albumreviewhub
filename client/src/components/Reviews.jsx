@@ -25,14 +25,20 @@ export default function Reviews() {
   }, []);
 
   return (
-    <div className={styles.reviewList}>
-      <h2>
-        {reviewCount === null
-          ? "Loading..."
-          : reviewCount === 0
-          ? "No Reviews Yet"
-          : "Your Reviews:"}
+    <div className={styles.container}>
+      <h2 className={styles.header}>
+        {reviewCount === null ? (
+          "Loading..."
+        ) : reviewCount === 0 ? (
+          "No Reviews Yet"
+        ) : (
+          <>
+            💿 Your Reviews{" "}
+            <span className={styles.reviewCount}>({reviewCount})</span>
+          </>
+        )}
       </h2>
+
       <ul className={styles.list}>
         {reviewsItems.map((item) => (
           <li
@@ -40,28 +46,28 @@ export default function Reviews() {
             className={styles.reviewItem}
             onClick={() => navigate(`review/${item.id}`)}
           >
-            {item.album.medImage && (
+            <div className={styles.card}>
               <img
-                src={item.album.medImage}
+                src={item.album.medImage || "/default-album.jpg"}
+                srcSet={
+                  item.album.smallImage &&
+                  item.album.medImage &&
+                  item.album.largeImage
+                    ? `${item.album.smallImage} 480w,${item.album.medImage} 800w,${item.album.largeImage} 1200w`
+                    : undefined
+                }
+                sizes="(max-width: 600px) 150px, (max-width: 1024px) 200px, 300px"
                 alt={`${item.album.title} album cover`}
-                className={styles.albumCover}
+                className={`${styles.albumImage} ${
+                  item.album.medImage ? "" : styles.defaultImage
+                }`}
               />
-            )}
-            <div className={styles.reviewDetails}>
-              <h3 className={styles.reviewTitle}>
-                {item.album.title} - {item.album.artist}
-              </h3>
-              <p>
-                <strong>Release Year:</strong>{" "}
-                {new Date(item.album.releaseDate).getFullYear()}
-              </p>
-              <p>
-                <strong>Rating:</strong> {item.rating}
-              </p>
-              <p>
-                <strong>Reviewed on:</strong>{" "}
-                {new Date(item.createdAt).toLocaleDateString()}
-              </p>
+
+              <div className={styles.overlay}>
+                <h3 className={styles.title}>{item.album.title}</h3>
+                <p className={styles.artist}>{item.album.artist}</p>
+                <p className={styles.rating}>⭐ {item.rating}</p>
+              </div>
             </div>
           </li>
         ))}
