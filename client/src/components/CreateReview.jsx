@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { fetchPostWithAuth } from "../security/fetchWithAuth";
 import { useNavigate } from "react-router-dom";
+import styles from "../style/createReview.module.css";
 
 export default function CreateReview() {
   const [title, setTitle] = useState("");
@@ -16,6 +17,8 @@ export default function CreateReview() {
   const [largeImage, setLargeImage] = useState("");
   const [loading, setLoading] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [albumIndex, setAlbumIndex] = useState(0);
+  const [enteredManually, setEnteredManually] = useState(false);
   const navigate = useNavigate();
 
   async function searchSpotify() {
@@ -43,24 +46,27 @@ export default function CreateReview() {
       const searchResponse = await fetch(
         `https://api.spotify.com/v1/search?q=${encodeURIComponent(
           artist + " " + title
-        )}&type=album&limit=1`,
+        )}&type=album&limit=2`,
         {
           headers: { Authorization: `Bearer ${accessToken}` },
         }
       );
 
       const searchData = await searchResponse.json();
-      const album = searchData.albums.items[0];
+      const albums = searchData.albums.items;
 
-      if (album) {
-        setSearchResult({
+      if (albums && albums.length > 0) {
+        const simplifiedAlbums = albums.slice(0, 2).map((album) => ({
           title: album.name,
           artist: album.artists[0].name,
           releaseDate: album.release_date,
           largeImage: album.images[0]?.url || "",
           medImage: album.images[1]?.url || "",
           smallImage: album.images[2]?.url || "",
-        });
+        }));
+
+        setSearchResult(simplifiedAlbums);
+        setAlbumIndex(0);
       } else {
         alert("No album found. Please check the spelling or enter manually.");
       }
@@ -73,13 +79,15 @@ export default function CreateReview() {
   }
 
   function handleConfirmAlbum() {
-    if (searchResult) {
-      setTitle(searchResult.title);
-      setArtist(searchResult.artist);
-      setReleaseDate(searchResult.releaseDate);
-      setSmallImage(searchResult.smallImage);
-      setMedImage(searchResult.medImage);
-      setLargeImage(searchResult.largeImage);
+    setEnteredManually(false);
+    const album = searchResult[albumIndex];
+    if (album) {
+      setTitle(album.title);
+      setArtist(album.artist);
+      setReleaseDate(album.releaseDate);
+      setSmallImage(album.smallImage);
+      setMedImage(album.medImage);
+      setLargeImage(album.largeImage);
       setConfirmed(true);
     }
   }
@@ -110,9 +118,9 @@ export default function CreateReview() {
         rating: parseFloat(rating),
         review,
         favoriteSong,
-        smallImage, // Optional
-        medImage, // Optional
-        largeImage, // Optional
+        smallImage,
+        medImage,
+        largeImage,
       }
     );
 
@@ -132,8 +140,8 @@ export default function CreateReview() {
   };
 
   return (
-    <div>
-      <h2>Create a New Review</h2>
+    <div className={styles.container}>
+      <h2 className={styles.header}>Create a New Review</h2>
 
       {!confirmed ? (
         <div>
@@ -163,17 +171,43 @@ export default function CreateReview() {
             {loading ? "Searching..." : "Search"}
           </button>
 
+          <button
+            type="button"
+            onClick={() => {
+              setEnteredManually(true);
+              setConfirmed(true);
+              setSearchResult(null);
+            }}
+          >
+            Enter Manually
+          </button>
+
           {searchResult && (
             <div>
               <h3>Is this the correct album?</h3>
-              <img src={searchResult.medImage} alt="Album cover" />
+              <img src={searchResult[albumIndex].medImage} alt="Album cover" />
               <p>
-                <strong>{searchResult.title}</strong> by {searchResult.artist}
+                <strong>{searchResult[albumIndex].title}</strong> by{" "}
+                {searchResult[albumIndex].artist}
               </p>
-              <p>Release Date: {searchResult.releaseDate}</p>
+              <p>Release Date: {searchResult[albumIndex].releaseDate}</p>
 
               <button onClick={handleConfirmAlbum}>Yes</button>
-              <button onClick={() => setSearchResult(null)}>No</button>
+              <button
+                onClick={() => {
+                  if (albumIndex === 0 && searchResult.length > 1) {
+                    setAlbumIndex(1);
+                  } else {
+                    setSearchResult(null);
+                    setAlbumIndex(0);
+                    alert(
+                      "Please enter album details manually or try a different search."
+                    );
+                  }
+                }}
+              >
+                No
+              </button>
             </div>
           )}
         </div>
@@ -183,20 +217,38 @@ export default function CreateReview() {
           className="review-form"
           autoComplete="off"
         >
-          <img src={medImage} alt="Album cover" />
+          {!enteredManually && <img src={medImage} alt="Album cover" />}
           <div>
             <label htmlFor="title">Album Title</label>
-            <input type="text" id="title" value={title} readOnly />
+            <input
+              type="text"
+              id="title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              readOnly={!enteredManually}
+            />
           </div>
 
           <div>
             <label htmlFor="artist">Artist</label>
-            <input type="text" id="artist" value={artist} readOnly />
+            <input
+              type="text"
+              id="artist"
+              value={artist}
+              onChange={(e) => setArtist(e.target.value)}
+              readOnly={!enteredManually}
+            />
           </div>
 
           <div>
             <label htmlFor="releaseDate">Release Date</label>
-            <input type="date" id="releaseDate" value={releaseDate} readOnly />
+            <input
+              type="date"
+              id="releaseDate"
+              value={releaseDate}
+              onChange={(e) => setReleaseDate(e.target.value)}
+              readOnly={!enteredManually}
+            />
           </div>
 
           <div>
@@ -249,7 +301,27 @@ export default function CreateReview() {
             />
           </div>
 
-          <button type="submit">Post Review</button>
+          <div className="button-container">
+            <button type="submit">Post Review</button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setConfirmed(false);
+                setEnteredManually(false);
+                setSearchResult(null);
+                setTitle("");
+                setArtist("");
+                setReleaseDate("");
+                setGenre("");
+                setRating("");
+                setReview("");
+                setFavoriteSong("");
+              }}
+            >
+              Back to Search
+            </button>
+          </div>
         </form>
       )}
     </div>
