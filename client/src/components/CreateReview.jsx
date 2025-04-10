@@ -139,15 +139,31 @@ export default function CreateReview() {
     }
   };
 
+  function resetForm() {
+    setConfirmed(false);
+    setEnteredManually(false);
+    setSearchResult(null);
+    setTitle("");
+    setArtist("");
+    setReleaseDate("");
+    setGenre("");
+    setRating("");
+    setReview("");
+    setFavoriteSong("");
+  }
+
   return (
     <div className={styles.container}>
       <h2 className={styles.header}>Create a New Review</h2>
 
       {!confirmed ? (
-        <div>
-          <div>
-            <label htmlFor="artist">Artist</label>
+        <div className={styles.formGroup}>
+          <div className={styles.inputGroup}>
+            <label htmlFor="artist" className={styles.label}>
+              Artist
+            </label>
             <input
+              className={styles.input}
               type="text"
               id="artist"
               value={artist}
@@ -156,9 +172,12 @@ export default function CreateReview() {
             />
           </div>
 
-          <div>
-            <label htmlFor="title">Album Name</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="title" className={styles.label}>
+              Album Name
+            </label>
             <input
+              className={styles.input}
               type="text"
               id="title"
               value={title}
@@ -167,108 +186,148 @@ export default function CreateReview() {
             />
           </div>
 
-          <button type="button" onClick={searchSpotify} disabled={loading}>
-            {loading ? "Searching..." : "Search"}
-          </button>
+          <div className={styles.buttonGroup}>
+            <button
+              className={styles.button}
+              type="button"
+              onClick={searchSpotify}
+              disabled={loading}
+            >
+              {loading ? "Searching..." : "Search"}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setEnteredManually(true);
-              setConfirmed(true);
-              setSearchResult(null);
-            }}
-          >
-            Enter Manually
-          </button>
+            <button
+              className={styles.button}
+              type="button"
+              onClick={() => {
+                setEnteredManually(true);
+                setConfirmed(true);
+                setSearchResult(null);
+              }}
+            >
+              Enter Manually
+            </button>
+          </div>
 
           {searchResult && (
-            <div>
-              <h3>Is this the correct album?</h3>
-              <img src={searchResult[albumIndex].medImage} alt="Album cover" />
-              <p>
+            <div className={styles.albumPreview}>
+              <h3 className={styles.subHeader}>Is this the correct album?</h3>
+              <img
+                className={styles.albumImage}
+                src={searchResult[albumIndex].medImage}
+                alt="Album cover"
+              />
+              <p className={styles.title}>
                 <strong>{searchResult[albumIndex].title}</strong> by{" "}
                 {searchResult[albumIndex].artist}
               </p>
-              <p>Release Date: {searchResult[albumIndex].releaseDate}</p>
+              <p className={styles.artist}>
+                Release Date: {searchResult[albumIndex].releaseDate}
+              </p>
 
-              <button onClick={handleConfirmAlbum}>Yes</button>
-              <button
-                onClick={() => {
-                  if (albumIndex === 0 && searchResult.length > 1) {
-                    setAlbumIndex(1);
-                  } else {
-                    setSearchResult(null);
-                    setAlbumIndex(0);
-                    alert(
-                      "Please enter album details manually or try a different search."
-                    );
-                  }
-                }}
-              >
-                No
-              </button>
+              <div className={styles.buttonGroup}>
+                <button className={styles.button} onClick={handleConfirmAlbum}>
+                  Yes
+                </button>
+                <button
+                  className={styles.button}
+                  onClick={() => {
+                    if (albumIndex === 0 && searchResult.length > 1) {
+                      setAlbumIndex(1);
+                    } else {
+                      setSearchResult(null);
+                      setAlbumIndex(0);
+                      alert(
+                        "Please enter album details manually or try a different search."
+                      );
+                    }
+                  }}
+                >
+                  No
+                </button>
+              </div>
             </div>
           )}
         </div>
       ) : (
         <form
           onSubmit={handleFormSubmit}
-          className="review-form"
+          className={styles.form}
           autoComplete="off"
         >
-          {!enteredManually && <img src={medImage} alt="Album cover" />}
-          <div>
-            <label htmlFor="title">Album Title</label>
+          {!enteredManually && (
+            <img
+              className={styles.albumImage}
+              src={medImage}
+              alt="Album cover"
+            />
+          )}
+          <div className={styles.inputGroup}>
+            <label htmlFor="title" className={styles.label}>
+              Album Title
+            </label>
             <input
               type="text"
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               readOnly={!enteredManually}
+              className={styles.input}
             />
           </div>
 
-          <div>
-            <label htmlFor="artist">Artist</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="artist" className={styles.label}>
+              Artist
+            </label>
             <input
               type="text"
               id="artist"
               value={artist}
               onChange={(e) => setArtist(e.target.value)}
               readOnly={!enteredManually}
+              className={styles.input}
             />
           </div>
 
-          <div>
-            <label htmlFor="releaseDate">Release Date</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="releaseDate" className={styles.label}>
+              Release Date
+            </label>
             <input
               type="date"
               id="releaseDate"
               value={releaseDate}
               onChange={(e) => setReleaseDate(e.target.value)}
               readOnly={!enteredManually}
+              className={`${styles.input} ${styles.inputSmall}`}
             />
           </div>
 
-          <div>
-            <label htmlFor="genre">Genre</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="genre" className={styles.label}>
+              Genre
+            </label>
             <input
               type="text"
               id="genre"
               value={genre}
               onChange={(e) => setGenre(e.target.value)}
               required
+              className={styles.input}
             />
           </div>
 
-          <div>
-            <label htmlFor="rating">Rating (0.0 - 10.0)</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="rating" className={styles.label}>
+              Rating (0.0 - 10.0)
+            </label>
             <select
               id="rating"
               value={rating}
               onChange={(e) => setRating(e.target.value)}
               required
+              className={`${styles.select} ${styles.inputSmall}`}
             >
               <option value="">Select Rating</option>
               {[...Array(101)].map((_, i) => (
@@ -279,46 +338,39 @@ export default function CreateReview() {
             </select>
           </div>
 
-          <div>
-            <label htmlFor="review">Review</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="review" className={styles.label}>
+              Review
+            </label>
             <textarea
               id="review"
               value={review}
               onChange={(e) => setReview(e.target.value)}
               rows="6"
               required
+              className={styles.textarea}
             />
           </div>
 
-          <div>
-            <label htmlFor="favoriteSong">Favorite Song</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="favoriteSong" className={styles.label}>
+              Favorite Song
+            </label>
             <input
               type="text"
               id="favoriteSong"
               value={favoriteSong}
               onChange={(e) => setFavoriteSong(e.target.value)}
               required
+              className={styles.input}
             />
           </div>
 
-          <div className="button-container">
-            <button type="submit">Post Review</button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setConfirmed(false);
-                setEnteredManually(false);
-                setSearchResult(null);
-                setTitle("");
-                setArtist("");
-                setReleaseDate("");
-                setGenre("");
-                setRating("");
-                setReview("");
-                setFavoriteSong("");
-              }}
-            >
+          <div className={styles.buttonGroup}>
+            <button type="submit" className={styles.button}>
+              Post Review
+            </button>
+            <button type="button" onClick={resetForm} className={styles.button}>
               Back to Search
             </button>
           </div>
