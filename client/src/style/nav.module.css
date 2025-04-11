@@ -1,0 +1,83 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #1e1e2f;
+  color: #f0f0f0;
+}
+
+.title {
+  background: linear-gradient(145deg, #2c2c3d, #1e1e2f);
+  padding: 1rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid #3a3a4f;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: 2rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+  color: #f0f0f0;
+}
+
+.header {
+  background: linear-gradient(to right, #2c2c3d, #1e1e2f);
+  padding: 0.75rem 2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+}
+
+.menuList {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.menuList li {
+  display: flex;
+  align-items: center;
+}
+
+.logoutItem {
+  margin-left: auto;
+}
+
+.menuList a {
+  color: #f0f0f0;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.menuList a:hover {
+  color: #a0c4ff;
+  transform: scale(1.05);
+}
+
+.exitButton {
+  background: linear-gradient(to right, #9e5c4e, #4e2b26);
+  color: #f0f0f0;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.exitButton:hover {
+  background: linear-gradient(to right, #971f04, #550d01);
+  transform: scale(1.05);
+}
+
+.content {
+  flex: 1;
+  padding: 2rem;
+}

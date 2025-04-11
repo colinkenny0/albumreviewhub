@@ -1,18 +1,19 @@
 import { useAuthUser } from "../security/AuthContext";
 import { useNavigate, Outlet, Link } from "react-router-dom";
+import styles from "../style/nav.module.css";
 
 export default function AppLayout() {
-  const { user, logout } = useAuthUser();
+  const { logout } = useAuthUser();
   const navigate = useNavigate();
 
   return (
-    <div className="app">
-      <div className="title">
+    <div className={styles.app}>
+      <div className={styles.title}>
         <h1>Album Review Hub</h1>
       </div>
-      <div className="header">
-        <nav className="menu">
-          <ul className="menu-list">
+      <div className={styles.header}>
+        <nav className={styles.menu}>
+          <ul className={styles.menuList}>
             <li>
               <Link to="/app">Reviews</Link>
             </li>
@@ -22,9 +23,9 @@ export default function AppLayout() {
             <li>
               <Link to="/app/profile">Profile</Link>
             </li>
-            <li>
+            <li className={styles.logoutItem}>
               <button
-                className="exit-button"
+                className={styles.exitButton}
                 onClick={async () => {
                   await logout();
                   navigate("/");
@@ -35,9 +36,8 @@ export default function AppLayout() {
             </li>
           </ul>
         </nav>
-        <div>Welcome 👋 {user?.name} </div>
       </div>
-      <div className="content">
+      <div className={styles.content}>
         <Outlet />
       </div>
     </div>

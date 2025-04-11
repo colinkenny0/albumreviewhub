@@ -1,7 +1,7 @@
 import { useAuthUser } from "../security/AuthContext";
 import { useState, useEffect } from "react";
 import { fetchGetWithAuth } from "../security/fetchWithAuth";
-import "../style/profile.css";
+import styles from "../style/profile.module.css";
 
 export default function Profile() {
   const { user } = useAuthUser();
@@ -28,41 +28,47 @@ export default function Profile() {
   }, []);
 
   return (
-    <div>
-      <h2>👤 Profile</h2>
+    <div className={styles.profilePage}>
+      <h2 className={styles.header}>👤 Profile</h2>
       <hr />
 
-      <div>
-        <p>
-          <strong>Name:</strong> {user?.name}
-        </p>
+      <div className={styles.profileField}>
+        <div className={styles.label}>
+          <strong>👋 Name:</strong>
+        </div>
+        <div>{user?.name}</div>
       </div>
-      <div>
-        <p>
-          <strong>📧 Email:</strong> {user?.email}
-        </p>
+      <div className={styles.profileField}>
+        <div className={styles.label}>
+          <strong>📧 Email:</strong>
+        </div>
+        <div>{user?.email}</div>
       </div>
-      <div>
-        <p>
+      <div className={styles.profileField}>
+        <div className={styles.label}>
           <strong>📅 Member since: </strong>
+        </div>
+        <div>
           {user?.createdAt
             ? new Date(user.createdAt).toLocaleDateString()
             : "Loading..."}
-        </p>
+        </div>
       </div>
-      <div>
-        <p>
+      <div className={styles.profileField}>
+        <div className={styles.label}>
           <strong>📝 First Review: </strong>
+        </div>
+        <div>
           {firstReviewDate
             ? new Date(firstReviewDate).toLocaleDateString()
             : "No reviews yet"}
-        </p>
+        </div>
       </div>
-      <div>
-        <p>
+      <div className={styles.profileField}>
+        <div className={styles.label}>
           <strong>💿 Albums Reviewed: </strong>
-          {reviewCount !== null ? reviewCount : "Loading..."}
-        </p>
+        </div>
+        <div>{reviewCount !== null ? reviewCount : "Loading..."}</div>
       </div>
     </div>
   );
