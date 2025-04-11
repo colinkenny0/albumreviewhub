@@ -58,8 +58,37 @@
   transition: background 0.3s ease, transform 0.2s ease;
 }
 
-.button:hover {
-  background: linear-gradient(to right, #5c7ec9, #243b5e);
+.yesButton,
+.noButton {
+  border: none;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background-color 0.2s ease;
+  display: block;
+  margin: 1rem auto;
+  color: white;
+}
+
+.yesButton {
+  background: linear-gradient(to right, #248f61, #024446);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.yesButton:hover {
+  background: linear-gradient(to right, #184b4c, #04463e);
+  transform: scale(1.03);
+}
+
+.noButton {
+  background: linear-gradient(to right, #ff0000, #880303);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.noButton:hover {
+  background: linear-gradient(to right, #d20202, #680101);
   transform: scale(1.03);
 }
 

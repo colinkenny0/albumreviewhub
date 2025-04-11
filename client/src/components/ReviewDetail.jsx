@@ -94,20 +94,22 @@ export default function ReviewDetail() {
 
   return (
     <div className={styles.reviewDetailPage}>
-      <h2>
+      <h2 className={styles.header}>
         Your Review of "{review.albumTitle}" by {review.artistName}
       </h2>
       {editMode ? (
         <form onSubmit={handleUpdate} className={styles.form}>
-          <div className={styles.reviewField}>
-            <label htmlFor="rating">Rating (0.0 - 10.0)</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="rating" className={styles.label}>
+              Rating (0.0 - 10.0)
+            </label>
             <select
               id="rating"
               name="rating"
               value={formData.rating}
               onChange={handleChange}
               required
-              className={styles.inputField}
+              className={`${styles.select} ${styles.inputSmall}`}
             >
               <option value="">Select Rating</option>
               {[...Array(101)].map((_, i) => (
@@ -117,42 +119,48 @@ export default function ReviewDetail() {
               ))}
             </select>
           </div>
-          <div className={styles.reviewField}>
-            <label htmlFor="review">Review</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="review" className={styles.label}>
+              Review
+            </label>
             <textarea
               id="review"
               value={formData.review}
               onChange={handleChange}
               required
-              className={styles.inputField}
+              className={styles.textarea}
             />
           </div>
-          <div className={styles.reviewField}>
-            <label htmlFor="favoriteSong">Favorite Song</label>
+          <div className={styles.inputGroup}>
+            <label htmlFor="favoriteSong" className={styles.label}>
+              Favorite Song
+            </label>
             <input
               id="favoriteSong"
               type="text"
               value={formData.favoriteSong}
               onChange={handleChange}
               required
-              className={styles.inputField}
+              className={styles.input}
             />
           </div>
-          <button type="submit" className={styles.reviewButton}>
-            Save Changes
-          </button>
-          <button
-            type="button"
-            onClick={() => setEditMode(false)}
-            className={styles.reviewButton}
-          >
-            Cancel
-          </button>
+          <div className={styles.buttonGroup}>
+            <button type="submit" className={styles.reviewButton}>
+              Save Changes
+            </button>
+            <button
+              type="button"
+              onClick={() => setEditMode(false)}
+              className={styles.deleteButton}
+            >
+              Cancel
+            </button>
+          </div>
         </form>
       ) : (
         <div>
           {review.largeImage && (
-            <div className={styles.reviewDetailContainer}>
+            <div>
               <img
                 src={review.largeImage}
                 alt={`${review.albumTitle} album cover`}
@@ -184,15 +192,13 @@ export default function ReviewDetail() {
             <label>Review Date:</label>
             <span>{new Date(review.createdAt).toLocaleDateString()}</span>
           </div>
-          <div>
+          <div className={styles.buttonGroup}>
             <button
               onClick={() => setEditMode(true)}
               className={styles.reviewButton}
             >
               Edit Review
             </button>
-          </div>
-          <div className={styles.deleteButtonContainer}>
             <button onClick={handleDelete} className={styles.deleteButton}>
               Delete Review
             </button>

@@ -188,7 +188,7 @@ export default function CreateReview() {
 
           <div className={styles.buttonGroup}>
             <button
-              className={styles.button}
+              className={styles.yesButton}
               type="button"
               onClick={searchSpotify}
               disabled={loading}
@@ -197,7 +197,7 @@ export default function CreateReview() {
             </button>
 
             <button
-              className={styles.button}
+              className={styles.noButton}
               type="button"
               onClick={() => {
                 setEnteredManually(true);
@@ -226,25 +226,32 @@ export default function CreateReview() {
               </p>
 
               <div className={styles.buttonGroup}>
-                <button className={styles.button} onClick={handleConfirmAlbum}>
-                  Yes
-                </button>
-                <button
-                  className={styles.button}
-                  onClick={() => {
-                    if (albumIndex === 0 && searchResult.length > 1) {
-                      setAlbumIndex(1);
-                    } else {
-                      setSearchResult(null);
-                      setAlbumIndex(0);
-                      alert(
-                        "Please enter album details manually or try a different search."
-                      );
-                    }
-                  }}
-                >
-                  No
-                </button>
+                <div>
+                  <button
+                    className={styles.yesButton}
+                    onClick={handleConfirmAlbum}
+                  >
+                    Yes
+                  </button>
+                </div>
+                <div>
+                  <button
+                    className={styles.noButton}
+                    onClick={() => {
+                      if (albumIndex === 0 && searchResult.length > 1) {
+                        setAlbumIndex(1);
+                      } else {
+                        setSearchResult(null);
+                        setAlbumIndex(0);
+                        alert(
+                          "Please enter album details manually or try a different search."
+                        );
+                      }
+                    }}
+                  >
+                    No
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -367,10 +374,14 @@ export default function CreateReview() {
           </div>
 
           <div className={styles.buttonGroup}>
-            <button type="submit" className={styles.button}>
+            <button type="submit" className={styles.yesButton}>
               Post Review
             </button>
-            <button type="button" onClick={resetForm} className={styles.button}>
+            <button
+              type="button"
+              onClick={resetForm}
+              className={styles.noButton}
+            >
               Back to Search
             </button>
           </div>

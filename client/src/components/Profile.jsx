@@ -1,6 +1,7 @@
 import { useAuthUser } from "../security/AuthContext";
 import { useState, useEffect } from "react";
 import { fetchGetWithAuth } from "../security/fetchWithAuth";
+import "../style/profile.css";
 
 export default function Profile() {
   const { user } = useAuthUser();
