@@ -1,0 +1,53 @@
+.home {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #1e1e2f, #2c2c3d);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #f0f0f0;
+  padding: 2rem;
+  text-align: center;
+}
+
+.home h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.btnPrimary {
+  background: linear-gradient(to right, #00aaff, #005577);
+  color: #ffffff;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 1rem 0;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btnPrimary:hover {
+  background: linear-gradient(to right, #33bbff, #007799);
+  transform: scale(1.05);
+}
+
+.btnSecondary {
+  background: linear-gradient(to right, #ff6a00, #cc4400);
+  color: #ffffff;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btnSecondary:hover {
+  background: linear-gradient(to right, #ff8533, #e05e00);
+  transform: scale(1.03);
+}

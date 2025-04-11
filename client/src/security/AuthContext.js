@@ -47,6 +47,7 @@ export function AuthProvider({ children }) {
     } else {
       setIsAuthenticated(false);
       setUser(null);
+      throw new Error("Invalid email or password");
     }
   };
 

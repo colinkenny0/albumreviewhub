@@ -54,8 +54,8 @@ app.post("/register", async (req, res) => {
   });
 
   const payload = { userId: newUser.id };
-  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "15m" });
-  res.cookie("token", token, { httpOnly: true, maxAge: 15 * 60 * 1000 });
+  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "30m" });
+  res.cookie("token", token, { httpOnly: true, maxAge: 30 * 60 * 1000 });
 
   res.json(newUser);
 });
@@ -72,8 +72,8 @@ app.post("/login", async (req, res) => {
   }
 
   const payload = { userId: user.id };
-  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "15m" });
-  res.cookie("token", token, { httpOnly: true, maxAge: 15 * 60 * 1000 });
+  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "30m" });
+  res.cookie("token", token, { httpOnly: true, maxAge: 30 * 60 * 1000 });
 
   // ensure that the password is not sent to the client
   const userData = {

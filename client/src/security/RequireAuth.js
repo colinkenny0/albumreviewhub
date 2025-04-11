@@ -9,7 +9,7 @@ function RequireAuth({ children }) {
   }
 
   if (!loading && !isAuthenticated) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/" />;
   }
   return children;
 }

@@ -1,0 +1,102 @@
+.authPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e1e2f, #2c2c3d);
+  background-size: cover;
+  padding: 2rem;
+}
+
+.container {
+  background: linear-gradient(145deg, #2c2c3d, #1e1e2f);
+  color: #f0f0f0;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  max-width: 500px;
+  width: 100%;
+}
+
+.header {
+  font-size: 1.75rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #373749;
+  color: #f0f0f0;
+  font-size: 1rem;
+}
+
+.buttonGroup {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.primaryButton {
+  background: linear-gradient(to right, #00aaff, #005577);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.primaryButton:hover {
+  background: linear-gradient(to right, #33bbff, #007799);
+  transform: scale(1.03);
+}
+
+.secondaryButton {
+  background: linear-gradient(to right, #ff6a00, #cc4400);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.secondaryButton:hover {
+  background: linear-gradient(to right, #ff8533, #e05e00);
+  transform: scale(1.03);
+}
+
+.error {
+  color: #ff6b6b;
+  background-color: #2c1e1e;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+}
