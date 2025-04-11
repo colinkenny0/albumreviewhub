@@ -44,51 +44,40 @@
   color: #b0b0b0;
 }
 
-.button {
-  background: linear-gradient(to right, #4b6cb7, #182848);
-  color: #fff;
-  padding: 0.75rem 1.5rem;
+.yesButton,
+.noButton {
   border: none;
+  margin: 1rem auto;
+}
+
+.yesButton {
+  background: linear-gradient(to right, #00aaff, #005577);
+  color: white;
+  padding: 0.75rem 1.5rem;
   border-radius: 8px;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
-  margin-right: 1rem;
-  margin-top: 1rem;
-  transition: background 0.3s ease, transform 0.2s ease;
-}
-
-.yesButton,
-.noButton {
-  border: none;
-  padding: 0.5rem 1rem;
-  font-weight: bold;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-top: 1rem;
-  transition: background-color 0.2s ease;
-  display: block;
-  margin: 1rem auto;
-  color: white;
-}
-
-.yesButton {
-  background: linear-gradient(to right, #248f61, #024446);
   transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .yesButton:hover {
-  background: linear-gradient(to right, #184b4c, #04463e);
+  background: linear-gradient(to right, #33bbff, #007799);
   transform: scale(1.03);
 }
 
 .noButton {
-  background: linear-gradient(to right, #ff0000, #880303);
+  background: linear-gradient(to right, #ff6a00, #cc4400);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
   transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .noButton:hover {
-  background: linear-gradient(to right, #d20202, #680101);
+  background: linear-gradient(to right, #ff8533, #e05e00);
   transform: scale(1.03);
 }
 

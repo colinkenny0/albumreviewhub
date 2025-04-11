@@ -22,6 +22,11 @@ export default function CreateReview() {
   const navigate = useNavigate();
 
   async function searchSpotify() {
+    if (!artist.trim() || !title.trim()) {
+      alert("Please enter both the artist and album name before searching.");
+      return;
+    }
+
     setLoading(true);
     setSearchResult(null);
 
@@ -211,7 +216,11 @@ export default function CreateReview() {
 
           {searchResult && (
             <div className={styles.albumPreview}>
-              <h3 className={styles.subHeader}>Is this the correct album?</h3>
+              <h3 className={styles.subHeader}>
+                {albumIndex === 0
+                  ? "Is this the correct album?"
+                  : "Okay, what about this one?"}
+              </h3>
               <img
                 className={styles.albumImage}
                 src={searchResult[albumIndex].medImage}
