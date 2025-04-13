@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className={styles.home}>
       <h1>Album Review Hub</h1>
-      <div>
+      <div className={styles.buttonWrapper}>
         {!isAuthenticated ? (
           <button
             className={styles.btnPrimary}
@@ -25,8 +25,6 @@ export default function Home() {
             Enter Site
           </button>
         )}
-      </div>
-      <div>
         <button
           className={styles.btnSecondary}
           onClick={() => navigate("/register")}
