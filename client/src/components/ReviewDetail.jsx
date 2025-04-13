@@ -95,7 +95,7 @@ export default function ReviewDetail() {
   return (
     <div className={styles.reviewDetailPage}>
       <h2 className={styles.header}>
-        Your Review of "{review.albumTitle}" by {review.artistName}
+        "{review.albumTitle}" by {review.artistName}
       </h2>
       {editMode ? (
         <form onSubmit={handleUpdate} className={styles.form}>
@@ -162,12 +162,15 @@ export default function ReviewDetail() {
           {review.largeImage && (
             <div>
               <img
-                src={review.largeImage}
+                src={review.medImage || review.largeImage}
+                srcSet={`${review.smallImage} 300w,${review.medImage} 600w,${review.largeImage} 1000w`}
+                sizes="(max-width: 600px) 90vw, 400px"
                 alt={`${review.albumTitle} album cover`}
                 className={styles.albumCover}
               />
             </div>
           )}
+
           <div className={styles.reviewField}>
             <label>Rating:</label>
             <span>{review.rating}</span>

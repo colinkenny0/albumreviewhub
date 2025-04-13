@@ -38,6 +38,7 @@
   gap: 1.5rem;
   padding: 0;
   margin: 0;
+  flex-wrap: wrap;
 }
 
 .menuList li {
@@ -50,34 +51,68 @@
 }
 
 .menuList a {
-  color: #f0f0f0;
-  text-decoration: none;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: #0a9396;
+  color: #ffffff;
+  border-radius: 5px;
   font-weight: bold;
-  transition: color 0.3s ease, transform 0.2s ease;
+  text-decoration: none;
+  text-align: center;
+  font-size: 1rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  width: auto;
 }
 
 .menuList a:hover {
-  color: #a0c4ff;
+  background: #08a9ab;
   transform: scale(1.05);
 }
 
 .exitButton {
-  background: linear-gradient(to right, #9e5c4e, #4e2b26);
+  background: #b2372c;
   color: #f0f0f0;
   border: none;
   padding: 0.5rem 1rem;
-  border-radius: 6px;
+  border-radius: 5px;
   cursor: pointer;
   font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
   transition: background 0.3s ease, transform 0.2s ease;
+  width: auto;
 }
 
 .exitButton:hover {
-  background: linear-gradient(to right, #971f04, #550d01);
+  background: #bb3e03;
   transform: scale(1.05);
 }
 
 .content {
   flex: 1;
   padding: 2rem;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .menuList {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .menuList li,
+  .logoutItem {
+    width: 100%;
+    text-align: center;
+    margin-left: 0;
+  }
+
+  .menuList a,
+  .exitButton {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1.1rem;
+  }
 }

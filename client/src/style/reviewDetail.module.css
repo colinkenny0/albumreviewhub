@@ -17,8 +17,8 @@
 }
 
 .albumCover {
-  max-width: 400px;
   width: 100%;
+  max-width: 400px;
   height: auto;
   display: block;
   margin: 0 auto 1.5rem;
@@ -39,17 +39,14 @@
   font-weight: bold;
   margin-bottom: 0.25rem;
   font-size: 1.3rem;
-  display: block;
 }
 
 .reviewField span {
   color: #c2bdbd;
-  line-height: 1.5;
   font-size: 1.1rem;
   text-align: center;
   width: 100%;
   word-break: break-word;
-  overflow-wrap: break-word;
   white-space: pre-wrap;
 }
 
@@ -68,16 +65,14 @@
   font-weight: bold;
   border-radius: 4px;
   cursor: pointer;
-  margin-top: 1rem;
-  transition: background-color 0.2s ease;
   display: block;
   margin: 1rem auto;
   color: white;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .reviewButton {
   background: linear-gradient(to right, #248f61, #024446);
-  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .reviewButton:hover {
@@ -87,7 +82,6 @@
 
 .deleteButton {
   background: linear-gradient(to right, #ff0000, #880303);
-  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .deleteButton:hover {
@@ -136,4 +130,54 @@
 .label {
   font-size: 1rem;
   margin-bottom: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .reviewDetailPage {
+    padding: 1rem;
+    margin: 1rem;
+    border-radius: 8px;
+  }
+
+  .header {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .albumCover {
+    max-width: 90%;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+  }
+
+  .reviewField label {
+    font-size: 1.1rem;
+  }
+
+  .reviewField span {
+    font-size: 1rem;
+  }
+
+  .reviewButton,
+  .deleteButton {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.75rem;
+  }
+
+  .inputGroup {
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .inputSmall {
+    width: 100%;
+  }
+
+  .input,
+  .textarea,
+  .select {
+    font-size: 0.95rem;
+    padding: 0.6rem;
+  }
 }

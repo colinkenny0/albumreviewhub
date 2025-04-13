@@ -53,10 +53,10 @@ export default function Reviews() {
                   item.album.smallImage &&
                   item.album.medImage &&
                   item.album.largeImage
-                    ? `${item.album.smallImage} 480w,${item.album.medImage} 800w,${item.album.largeImage} 1200w`
+                    ? `${item.album.smallImage} 480w, ${item.album.medImage} 800w, ${item.album.largeImage} 1200w`
                     : undefined
                 }
-                sizes="(max-width: 600px) 150px, (max-width: 1024px) 200px, 300px"
+                sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 300px"
                 alt={`${item.album.title} album cover`}
                 className={`${styles.albumImage} ${
                   item.album.medImage ? "" : styles.defaultImage

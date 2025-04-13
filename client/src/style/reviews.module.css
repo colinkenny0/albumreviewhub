@@ -4,6 +4,8 @@
   padding: 2rem;
   border-radius: 12px;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .header {
@@ -18,12 +20,17 @@
 .reviewCount {
   font-size: 1.25rem;
   font-weight: 400;
+  text-align: center;
 }
 
 .list {
   list-style: none;
   padding: 0;
   margin: 2rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 1rem;
 }
 
 .reviewItem {
@@ -31,7 +38,7 @@
   border-radius: 8px;
   overflow: hidden;
   transition: transform 0.2s ease;
-  margin-bottom: 16px;
+  flex-basis: 100%;
 }
 
 .reviewItem:hover {
@@ -92,23 +99,31 @@
 }
 
 @media (min-width: 550px) {
-  .list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-  }
   .reviewItem {
-    flex-basis: 48%;
+    flex-basis: calc(50% - 1rem);
   }
 }
 
 @media (min-width: 800px) {
-  .list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-  }
   .reviewItem {
-    flex-basis: 32%;
+    flex-basis: calc(33.333% - 1rem);
+  }
+}
+
+@media (max-width: 375px) {
+  .header {
+    font-size: 1.5rem;
+  }
+
+  .title {
+    font-size: 0.9rem;
+  }
+
+  .artist {
+    font-size: 0.8rem;
+  }
+
+  .rating {
+    font-size: 0.75rem;
   }
 }
