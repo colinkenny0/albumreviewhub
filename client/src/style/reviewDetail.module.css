@@ -133,6 +133,18 @@
   margin-bottom: 0.5rem;
 }
 
+.notFound {
+  text-align: center;
+  color: #ff6b6b;
+  background-color: #2c1e1e;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1.25rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
 @media (max-width: 600px) {
   .reviewDetailPage {
     padding: 1rem;

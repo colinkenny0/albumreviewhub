@@ -37,6 +37,10 @@ export default function ReviewDetail() {
     fetchReviewDetail();
   }, [reviewId]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   async function handleDelete() {
     if (!window.confirm("Are you sure you want to delete this review?")) return;
 
@@ -90,7 +94,7 @@ export default function ReviewDetail() {
   }
 
   if (loading) return <p>Loading review details...</p>;
-  if (!review) return <p>Review not found.</p>;
+  if (!review) return <div className={styles.notFound}>Review not found.</div>;
 
   return (
     <div className={styles.reviewDetailPage}>

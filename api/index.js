@@ -215,6 +215,11 @@ app.get("/reviews/count", requireAuth, async (req, res) => {
 app.get("/reviews/:reviewId", requireAuth, async (req, res) => {
   const { reviewId } = req.params;
 
+  const parsedId = parseInt(reviewId, 10);
+  if (isNaN(parsedId)) {
+    return res.status(400).json({ error: "Invalid review ID." });
+  }
+
   const review = await prisma.review.findUnique({
     where: { id: parseInt(reviewId), userId: req.userId },
     include: {
