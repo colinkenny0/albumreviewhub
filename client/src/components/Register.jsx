@@ -41,7 +41,7 @@ export default function Register() {
       await register(email, password, name);
       navigate("/app");
     } catch (err) {
-      setError("Registration failed. Please try again.");
+      setError("Someone's already using that email.");
     }
   };
 

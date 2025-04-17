@@ -74,6 +74,8 @@ export function AuthProvider({ children }) {
     } else {
       setIsAuthenticated(false);
       setUser(null);
+      const errorData = await res.json();
+      throw new Error(errorData.error || "Registration failed");
     }
   };
 

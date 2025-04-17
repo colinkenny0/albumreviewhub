@@ -91,4 +91,40 @@ describe("Register Component", () => {
       expect(mockNavigate).toHaveBeenCalledWith("/app");
     });
   });
+
+  test("displays error on registration failure", async () => {
+    mockRegister.mockRejectedValue(new Error("Failed"));
+
+    render(
+      <MemoryRouter>
+        <Register />
+      </MemoryRouter>
+    );
+
+    fireEvent.change(screen.getByLabelText(/email/i), {
+      target: { value: "test@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText(/password/i), {
+      target: { value: "abcdef" },
+    });
+    fireEvent.change(screen.getByLabelText(/name/i), {
+      target: { value: "John" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /sign up/i }));
+
+    expect(
+      await screen.findByText(/someone's already using that email/i)
+    ).toBeInTheDocument();
+  });
+
+  test("clicking Back Home button navigates to home page", () => {
+    render(
+      <MemoryRouter>
+        <Register />
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole("button", { name: /back home/i }));
+    expect(mockNavigate).toHaveBeenCalledWith("/");
+  });
 });
