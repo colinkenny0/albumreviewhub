@@ -130,7 +130,7 @@ export default function CreateReview() {
     );
 
     if (response.ok) {
-      alert("Review created successfully!");
+      alert("Review posted!");
       setTitle("");
       setArtist("");
       setGenre("");
