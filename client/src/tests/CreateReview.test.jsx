@@ -12,7 +12,7 @@ jest.mock("react-router-dom", () => ({
   useNavigate: jest.fn(),
 }));
 
-describe("CreateReview", () => {
+describe("CreateReview Component", () => {
   const mockNavigate = jest.fn();
 
   beforeAll(() => {
