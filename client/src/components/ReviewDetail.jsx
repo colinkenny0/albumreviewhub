@@ -116,11 +116,15 @@ export default function ReviewDetail() {
               className={`${styles.select} ${styles.inputSmall}`}
             >
               <option value="">Select Rating</option>
-              {[...Array(101)].map((_, i) => (
-                <option key={i} value={(i / 10).toFixed(1)}>
-                  {(i / 10).toFixed(1)}
-                </option>
-              ))}
+              {[...Array(101)].map((_, i) => {
+                const value = (i / 10).toFixed(1);
+                const label = value.endsWith(".0") ? parseInt(value) : value;
+                return (
+                  <option key={i} value={label}>
+                    {label}
+                  </option>
+                );
+              })}
             </select>
           </div>
           <div className={styles.inputGroup}>
