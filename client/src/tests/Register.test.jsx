@@ -71,7 +71,7 @@ describe("Register Component", () => {
       target: { value: "colin@email.com" },
     });
     fireEvent.change(screen.getByLabelText(/password/i), {
-      target: { value: "123456" },
+      target: { value: "12345678" },
     });
     fireEvent.change(screen.getByLabelText(/name/i), {
       target: { value: "Colin" },
@@ -82,7 +82,7 @@ describe("Register Component", () => {
     await waitFor(() => {
       expect(mockRegister).toHaveBeenCalledWith(
         "colin@email.com",
-        "123456",
+        "12345678",
         "Colin"
       );
     });
@@ -105,7 +105,7 @@ describe("Register Component", () => {
       target: { value: "test@example.com" },
     });
     fireEvent.change(screen.getByLabelText(/password/i), {
-      target: { value: "abcdef" },
+      target: { value: "abcdefgh" },
     });
     fireEvent.change(screen.getByLabelText(/name/i), {
       target: { value: "John" },

@@ -16,15 +16,30 @@ export default function Register() {
     if (!email || !password || !name) {
       return "All fields are required.";
     }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return "Please enter a valid email address.";
+    if (
+      typeof email !== "string" ||
+      !emailRegex.test(email) ||
+      email.length > 255
+    ) {
+      return "Please enter a valid email address under 255 characters.";
     }
-    if (password.length < 6) {
-      return "Password must be at least 6 characters.";
+
+    if (
+      typeof password !== "string" ||
+      password.length < 8 ||
+      password.length > 100
+    ) {
+      return "Password must be between 8 and 100 characters.";
     }
-    if (name.length < 2) {
-      return "Name must be at least 2 characters.";
+
+    if (
+      typeof name !== "string" ||
+      name.trim().length === 0 ||
+      name.length > 100
+    ) {
+      return "Name must be a non-empty string under 100 characters.";
     }
     return "";
   };

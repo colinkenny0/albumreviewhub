@@ -62,6 +62,37 @@ export default function ReviewDetail() {
 
   async function handleUpdate(e) {
     e.preventDefault();
+
+    const numericRating = parseFloat(formData.rating);
+
+    if (
+      isNaN(numericRating) ||
+      numericRating < 0 ||
+      numericRating > 10 ||
+      !Number.isFinite(numericRating)
+    ) {
+      alert("Rating must be a number between 0 and 10.");
+      return;
+    }
+
+    if (
+      typeof formData.review !== "string" ||
+      formData.review.trim().length === 0 ||
+      formData.review.length > 10000
+    ) {
+      alert("Review must be a non-empty string under 10,000 characters.");
+      return;
+    }
+
+    if (
+      typeof formData.favoriteSong !== "string" ||
+      formData.favoriteSong.trim().length === 0 ||
+      formData.favoriteSong.length > 100
+    ) {
+      alert("Favorite song must be a non-empty string under 100 characters.");
+      return;
+    }
+
     try {
       const response = await fetchWithAuth(
         `${process.env.REACT_APP_API_URL}/reviews/${reviewId}`,
@@ -71,11 +102,12 @@ export default function ReviewDetail() {
           body: JSON.stringify(formData),
         }
       );
+
       if (!response.ok) {
         throw new Error("Failed to update review");
       }
+
       const updatedData = await response.json();
-      console.log("Updated Review Data:", updatedData);
       setReview(updatedData);
       setEditMode(false);
       alert("Review updated successfully!");

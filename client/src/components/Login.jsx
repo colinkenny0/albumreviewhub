@@ -16,12 +16,12 @@ function Login() {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return "Please enter a valid email address.";
+    if (!emailRegex.test(email) || email.length > 255) {
+      return "Please enter a valid email address (under 255 characters).";
     }
 
-    if (password.length < 6) {
-      return "Password must be at least 6 characters.";
+    if (password.length < 8 || password.length > 100) {
+      return "Password must be between 8 and 100 characters.";
     }
 
     return "";

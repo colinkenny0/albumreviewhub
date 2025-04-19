@@ -97,19 +97,51 @@ export default function CreateReview() {
     }
   }
 
+  function validateForm() {
+    if (!title.trim() || title.length > 200) {
+      return "Title must be a non-empty string under 200 characters.";
+    }
+
+    if (!artist.trim() || artist.length > 100) {
+      return "Artist must be a non-empty string under 100 characters.";
+    }
+
+    if (!genre.trim() || genre.length > 50) {
+      return "Genre must be a non-empty string under 50 characters.";
+    }
+
+    const parsedDate = new Date(releaseDate);
+    if (isNaN(parsedDate.getTime())) {
+      return "Please enter a valid release date.";
+    }
+
+    const numericRating = parseFloat(rating);
+    if (
+      isNaN(numericRating) ||
+      numericRating < 0 ||
+      numericRating > 10 ||
+      !Number.isFinite(numericRating)
+    ) {
+      return "Rating must be a number between 0 and 10.";
+    }
+
+    if (!review.trim() || review.length > 10000) {
+      return "Review must be a non-empty string under 10,000 characters.";
+    }
+
+    if (!favoriteSong.trim() || favoriteSong.length > 100) {
+      return "Favorite song must be a non-empty string under 100 characters.";
+    }
+
+    return "";
+  }
+
   const handleFormSubmit = async (e) => {
     e.preventDefault();
 
-    if (
-      !title ||
-      !artist ||
-      !genre ||
-      !releaseDate ||
-      !rating ||
-      !review ||
-      !favoriteSong
-    ) {
-      alert("Please fill out all fields.");
+    const validationError = validateForm();
+    if (validationError) {
+      alert(validationError);
       return;
     }
 

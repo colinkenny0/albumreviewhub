@@ -42,6 +42,40 @@ app.get("/ping", (req, res) => {
 
 app.post("/register", async (req, res) => {
   const { email, password, name } = req.body;
+
+  if (!email || !password || !name) {
+    return res.status(400).json({ error: "All fields are required" });
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (
+    typeof email !== "string" ||
+    !emailRegex.test(email) ||
+    email.length > 255
+  ) {
+    return res.status(400).json({ error: "Invalid email address" });
+  }
+
+  if (
+    typeof password !== "string" ||
+    password.length < 8 ||
+    password.length > 100
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Password must be between 8 and 100 characters" });
+  }
+
+  if (
+    typeof name !== "string" ||
+    name.trim().length === 0 ||
+    name.length > 100
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Name must be a non-empty string under 100 characters" });
+  }
+
   const existingUser = await prisma.user.findUnique({ where: { email } });
   if (existingUser) {
     return res.status(400).json({ error: "User already exists" });
@@ -54,28 +88,53 @@ app.post("/register", async (req, res) => {
   });
 
   const payload = { userId: newUser.id };
-  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "30m" });
-  res.cookie("token", token, { httpOnly: true, maxAge: 30 * 60 * 1000 });
+  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "45m" });
+  res.cookie("token", token, { httpOnly: true, maxAge: 45 * 60 * 1000 });
 
   res.json(newUser);
 });
 
 app.post("/login", async (req, res) => {
   const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required." });
+  }
+
+  if (
+    typeof email !== "string" ||
+    !email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/) ||
+    email.length > 255
+  ) {
+    return res.status(400).json({ error: "Invalid email format." });
+  }
+
+  if (
+    typeof password !== "string" ||
+    password.length < 8 ||
+    password.length > 100
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Password must be between 8 and 100 characters." });
+  }
+
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) {
     return res.status(401).json({ error: "Invalid credentials" });
   }
+
   const validPassword = await bcrypt.compare(password, user.password);
   if (!validPassword) {
     return res.status(401).json({ error: "Invalid credentials" });
   }
 
   const payload = { userId: user.id };
-  const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "30m" });
-  res.cookie("token", token, { httpOnly: true, maxAge: 30 * 60 * 1000 });
+  const token = jwt.sign(payload, process.env.JWT_SECRET, {
+    expiresIn: "45m",
+  });
+  res.cookie("token", token, { httpOnly: true, maxAge: 45 * 60 * 1000 });
 
-  // ensure that the password is not sent to the client
   const userData = {
     id: user.id,
     email: user.email,
@@ -141,17 +200,82 @@ app.post("/reviews", requireAuth, async (req, res) => {
     !genre ||
     !releaseDate ||
     !rating ||
+    rating === undefined ||
     !review ||
     !favoriteSong
   ) {
     return res.status(400).json({ error: "All fields are required" });
   }
 
+  if (
+    typeof title !== "string" ||
+    title.trim().length === 0 ||
+    title.length > 200
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Title must be a non-empty string under 200 characters" });
+  }
+
+  if (
+    typeof artist !== "string" ||
+    artist.trim().length === 0 ||
+    artist.length > 100
+  ) {
+    return res.status(400).json({
+      error: "Artist must be a non-empty string under 100 characters",
+    });
+  }
+
+  if (
+    typeof genre !== "string" ||
+    genre.trim().length === 0 ||
+    genre.length > 50
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Genre must be a non-empty string under 50 characters" });
+  }
+
+  const parsedDate = new Date(releaseDate);
+  if (isNaN(parsedDate.getTime())) {
+    return res.status(400).json({ error: "Invalid release date" });
+  }
+
+  const numericRating = parseFloat(rating);
+  if (
+    isNaN(numericRating) ||
+    numericRating < 0 ||
+    numericRating > 10 ||
+    !Number.isFinite(numericRating)
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Rating must be a number between 0 and 10" });
+  }
+
+  if (
+    typeof review !== "string" ||
+    review.trim().length === 0 ||
+    review.length > 10000
+  ) {
+    return res.status(400).json({
+      error: "Review must be a non-empty string under 10000 characters",
+    });
+  }
+
+  if (
+    typeof favoriteSong !== "string" ||
+    favoriteSong.trim().length === 0 ||
+    favoriteSong.length > 100
+  ) {
+    return res.status(400).json({
+      error: "Favorite song must be a non-empty string under 100 characters",
+    });
+  }
+
   try {
-    // Normalize releaseDate to avoid format mismatches
-    const normalizedReleaseDate = new Date(releaseDate)
-      .toISOString()
-      .split("T")[0];
+    const normalizedReleaseDate = parsedDate.toISOString().split("T")[0];
 
     let album = await prisma.album.findFirst({
       where: {
@@ -180,7 +304,7 @@ app.post("/reviews", requireAuth, async (req, res) => {
       data: {
         userId,
         albumId: album.id,
-        rating,
+        rating: numericRating,
         review,
         favoriteSong,
       },
@@ -282,6 +406,44 @@ app.put("/reviews/:reviewId", requireAuth, async (req, res) => {
     return res.status(400).json({ error: "No update fields provided" });
   }
 
+  if (rating !== undefined) {
+    const numericRating = parseFloat(rating);
+    if (
+      isNaN(numericRating) ||
+      numericRating < 0 ||
+      numericRating > 10 ||
+      !Number.isFinite(numericRating)
+    ) {
+      return res
+        .status(400)
+        .json({ error: "Rating must be a number between 0 and 10" });
+    }
+  }
+
+  if (review !== undefined) {
+    if (
+      typeof review !== "string" ||
+      review.trim().length === 0 ||
+      review.length > 10000
+    ) {
+      return res.status(400).json({
+        error: "Review must be a non-empty string under 10000 characters",
+      });
+    }
+  }
+
+  if (favoriteSong !== undefined) {
+    if (
+      typeof favoriteSong !== "string" ||
+      favoriteSong.trim().length === 0 ||
+      favoriteSong.length > 100
+    ) {
+      return res.status(400).json({
+        error: "Favorite song must be a non-empty string under 100 characters",
+      });
+    }
+  }
+
   try {
     const existingReview = await prisma.review.findUnique({
       where: { id: parseInt(reviewId), userId: req.userId },
@@ -296,7 +458,7 @@ app.put("/reviews/:reviewId", requireAuth, async (req, res) => {
     const updatedReview = await prisma.review.update({
       where: { id: existingReview.id },
       data: {
-        ...(rating !== undefined && { rating }),
+        ...(rating !== undefined && { rating: parseFloat(rating) }),
         ...(review !== undefined && { review }),
         ...(favoriteSong !== undefined && { favoriteSong }),
       },
