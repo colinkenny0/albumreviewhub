@@ -336,7 +336,7 @@ export default function CreateReview() {
 
           <div className={styles.inputGroup}>
             <label htmlFor="rating" className={styles.label}>
-              Rating (0.0 - 10.0)
+              Rating (0 - 10)
             </label>
             <select
               id="rating"
@@ -346,11 +346,15 @@ export default function CreateReview() {
               className={`${styles.select} ${styles.inputSmall}`}
             >
               <option value="">Select Rating</option>
-              {[...Array(101)].map((_, i) => (
-                <option key={i} value={(i / 10).toFixed(1)}>
-                  {(i / 10).toFixed(1)}
-                </option>
-              ))}
+              {[...Array(101)].map((_, i) => {
+                const value = (i / 10).toFixed(1);
+                const label = value.endsWith(".0") ? parseInt(value) : value;
+                return (
+                  <option key={i} value={label}>
+                    {label}
+                  </option>
+                );
+              })}
             </select>
           </div>
 

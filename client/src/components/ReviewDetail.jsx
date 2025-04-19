@@ -105,7 +105,7 @@ export default function ReviewDetail() {
         <form onSubmit={handleUpdate} className={styles.form}>
           <div className={styles.inputGroup}>
             <label htmlFor="rating" className={styles.label}>
-              Rating (0.0 - 10.0)
+              Rating (0 - 10)
             </label>
             <select
               id="rating"
