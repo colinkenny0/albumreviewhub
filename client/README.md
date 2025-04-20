@@ -1,70 +1,43 @@
-# Getting Started with Create React App
+# Album Review Hub
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a full-stack SaaS web application that allows users to create a secure account, search for albums via the Spotify API, write detailed album reviews, rate them, and choose their favorite songs. This project was built using React, Node.js, Prisma, token cookies for authentication, and Spotify's Web API.
 
-## Available Scripts
+## Deployed Application
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Project Description
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+This project demonstrates:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Full CRUD operations for album reviews
+- User authentication and protected routes
+- External API integration using the Spotify Web API
+- Data validation on both client and server
+- Responsive UI styled with CSS Modules
+- Testing via React Testing Library/Jest
+- Accessibility - 100% Lighthouse score on all pages
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tech Stack
 
-### `npm run build`
+- **Frontend**: React, React Router, CSS Modules
+- **Backend**: Node.js, Express, Prisma ORM, PostgreSQL
+- **Authentication**: JWT-based auth with cookies
+- **External API Integration**: Spotify Web API
+- **Deployment**:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Running and Testing the Project
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+No special setup is required. Just follow the same steps we covered in class:
 
-### `npm run eject`
+1. Make sure you have npm installed.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+2. To launch the app in your browser, run the command `npm start` from the client folder.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. To run the test suites, run the command `npm test` from the client folder.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The .env files are included, so there's no need to configure environment variables manually.
