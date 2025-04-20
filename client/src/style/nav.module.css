@@ -93,7 +93,6 @@
   padding: 2rem;
 }
 
-/* Responsive layout */
 @media (max-width: 600px) {
   .menuList {
     flex-direction: column;

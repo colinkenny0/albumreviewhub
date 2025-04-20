@@ -18,7 +18,6 @@ app.use(cookieParser());
 const { PrismaClient } = pkg;
 const prisma = new PrismaClient();
 
-// Middleware to verify JWT token sent by the client
 function requireAuth(req, res, next) {
   const token = req.cookies.token;
   if (!token) {
@@ -26,8 +25,6 @@ function requireAuth(req, res, next) {
   }
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-
-    // attaching the user id to the request object, this will make it available in the endpoints that use this middleware
     req.userId = payload.userId;
     next();
   } catch (err) {
@@ -35,7 +32,6 @@ function requireAuth(req, res, next) {
   }
 }
 
-// this is a public endpoint because it doesn't have the requireAuth middleware
 app.get("/ping", (req, res) => {
   res.send("pong");
 });
@@ -150,7 +146,6 @@ app.post("/logout", async (req, res) => {
   res.json({ message: "Logged out" });
 });
 
-// requireAuth middleware will validate the access token sent by the client and will return the user information within req.auth
 app.get("/me", requireAuth, async (req, res) => {
   const user = await prisma.user.findUnique({
     where: { id: req.userId },
