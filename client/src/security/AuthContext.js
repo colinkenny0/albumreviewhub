@@ -57,6 +57,7 @@ export function AuthProvider({ children }) {
       credentials: "include",
     });
     setIsAuthenticated(false);
+    setUser(null);
   };
 
   const register = async (email, password, name) => {
