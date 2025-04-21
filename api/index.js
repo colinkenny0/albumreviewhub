@@ -93,7 +93,12 @@ app.post("/register", async (req, res) => {
 
   const payload = { userId: newUser.id };
   const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "45m" });
-  res.cookie("token", token, { httpOnly: true, maxAge: 45 * 60 * 1000 });
+  res.cookie("token", token, {
+    httpOnly: true,
+    maxAge: 45 * 60 * 1000,
+    sameSite: "None",
+    secure: true,
+  });
 
   res.json(newUser);
 });
@@ -137,7 +142,12 @@ app.post("/login", async (req, res) => {
   const token = jwt.sign(payload, process.env.JWT_SECRET, {
     expiresIn: "45m",
   });
-  res.cookie("token", token, { httpOnly: true, maxAge: 45 * 60 * 1000 });
+  res.cookie("token", token, {
+    httpOnly: true,
+    maxAge: 45 * 60 * 1000,
+    sameSite: "None",
+    secure: true,
+  });
 
   const userData = {
     id: user.id,
