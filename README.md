@@ -4,6 +4,15 @@ This is a full-stack SaaS web application that allows users to create a secure a
 
 ## Deployed Application
 
+- **Frontend**: https://albumreviewhub.vercel.app/
+- **Backend**: https://final-project-part-3-albumreview.onrender.com
+
+---
+
+## Video Demo
+
+https://youtu.be/ALG7snu4z4E
+
 ---
 
 ## Project Description
@@ -17,6 +26,7 @@ This project demonstrates:
 - Responsive UI styled with CSS Modules
 - Testing via React Testing Library/Jest
 - Accessibility - 100% Lighthouse score on all pages
+- Deployment
 
 ---
 
@@ -30,14 +40,6 @@ This project demonstrates:
 
 ---
 
-## Running and Testing the Project
+## Running and Testing the Project Locally
 
-No special setup is required. Just follow the same steps we covered in class:
-
-1. Make sure you have npm installed.
-
-2. To launch the app in your browser, run the command `npm start` from the client folder.
-
-3. To run the test suites, run the command `npm test` from the client folder.
-
-The .env files are included, so there's no need to configure environment variables manually.
+No special setup is required. Used the same steps we covered in class.
