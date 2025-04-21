@@ -5,7 +5,7 @@ This is a full-stack SaaS web application that allows users to create a secure a
 ## Deployed Application
 
 - **Frontend**: https://albumreviewhub.vercel.app/
-- **Backend**: https://final-project-part-3-albumreview.onrender.com
+- **Backend (Web API)**: https://final-project-part-3-albumreview.onrender.com
 
 ---
 
