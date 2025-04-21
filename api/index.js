@@ -159,8 +159,13 @@ app.post("/login", async (req, res) => {
   res.json(userData);
 });
 
-app.post("/logout", async (req, res) => {
-  res.clearCookie("token");
+app.post("/logout", (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "None",
+    secure: true,
+    path: "/",
+  });
   res.json({ message: "Logged out" });
 });
 
