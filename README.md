@@ -26,7 +26,7 @@ This project demonstrates:
 - **Backend**: Node.js, Express, Prisma ORM, PostgreSQL
 - **Authentication**: JWT-based auth with cookies
 - **External API Integration**: Spotify Web API
-- **Deployment**:
+- **Deployment**: Render.com for Database and Web API, Vercel for Web Client
 
 ---
 
