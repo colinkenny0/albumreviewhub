@@ -13,8 +13,7 @@ app.use(
   cors({
     origin: [
       "https://albumreviewhub.vercel.app",
-      "https://albumreview-pp3l25din-colins-projects-7adbb724.vercel.app",
-      "https://albumreview-ayfy8wl7p-colins-projects-7adbb724.vercel.app",
+      "https://albumreview-jwqw14zpz-colins-projects-7adbb724.vercel.app",
     ],
     credentials: true,
   })
