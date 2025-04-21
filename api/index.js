@@ -9,7 +9,15 @@ import cookieParser from "cookie-parser";
 import bcrypt from "bcrypt";
 
 const app = express();
-app.use(cors({ origin: "http://localhost:3000", credentials: true }));
+app.use(
+  cors({
+    origin: [
+      "https://albumreviewhub.vercel.app",
+      "https://albumreview-awdqrizv8-colins-projects-7adbb724.vercel.app",
+    ],
+    credentials: true,
+  })
+);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(morgan("dev"));
